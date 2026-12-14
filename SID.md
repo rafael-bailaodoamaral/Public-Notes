@@ -36,7 +36,8 @@ C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /reboot
 
 # Schritt 2: 2 Fälle (bitte beachten)
 Neues Admin-Konto anlegen & Netzwerk wiederherstellen
-
+>[!IMPORTANT]
+>In den Folgenden Befehlen ist eventuell `Ethernet0` zu ersetzen mit den tatsächlichen Netzwerkinterface-Name
 
 > [!NOTE]
 > Falls nach dem Neustart unter dem alten Konto vmadmin der Bildschirm schwarz bleibt, weil das alte Benutzerprofil durch Sysprep beschädigt wurde.
@@ -121,12 +122,6 @@ ping 192.168.110.1
 ping 8.8.8.8
 ping google.com
 ```
-
-| Ergebnis | Ursache / Lösung |
-|---|---|
-| Ping auf Gateway (`192.168.110.1`) schlägt fehl | Adaptername, IP oder VM-Netzwerkeinstellung prüfen (richtiges Netz/VMnet im Hypervisor?) |
-| `8.8.8.8` geht, `google.com` nicht | DNS-Problem, DNS-Einträge erneut setzen |
-| Alles schlägt fehl | Adapter evtl. deaktiviert, siehe unten |
 
 Adapter aktivieren:
 ```cmd
