@@ -37,12 +37,6 @@ C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /reboot
 # Schritt 2: 2 Fälle (bitte beachten)
 Neues Admin-Konto anlegen & Netzwerk wiederherstellen
 
-> [!IMPORTANT]
-> Durch `/generalize` wird der Netzwerkadapter oft als neues Gerät erkannt. Der Name kann sich ändern (z. B. `Ethernet0` → `Ethernet1` oder `Ethernet 2`). Bevor du die IP setzt, immer zuerst den **tatsächlichen Adapternamen** prüfen:
-> ```cmd
-> netsh interface show interface
-> ```
-> In den folgenden Befehlen `"Ethernet0"` ggf. durch den ermittelten Namen ersetzen.
 
 > [!NOTE]
 > Falls nach dem Neustart unter dem alten Konto vmadmin der Bildschirm schwarz bleibt, weil das alte Benutzerprofil durch Sysprep beschädigt wurde.
