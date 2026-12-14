@@ -70,7 +70,7 @@ Neues Admin-Konto anlegen & Netzwerk wiederherstellen
 > powershell -Command "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private"
 > ```
 
----
+
 
 ## Fall 2
 > [!NOTE]
