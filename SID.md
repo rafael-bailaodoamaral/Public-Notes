@@ -33,38 +33,57 @@ $xml2.Save($genXml)
 C:\Windows\System32\Sysprep\sysprep.exe /oobe /generalize /reboot
 ```
  
-# Schritt 2: Neues Admin-Konto anlegen & Netzwerk wiederherstellen
->Falls nach dem Neustart unter dem alten Konto `vmadmin` der Bildschirm schwarz bleibt, weil das alte Benutzerprofil durch Sysprep beschädigt wurde.
->1. Mit Strg + Umschalt + Esc den Task-Manager öffnen.
->2. Auf Neuen Task ausführen klicken, `cmd` eingeben und ausführen.
+# Schritt 2: 2 Fälle (bitte beachten)
+Neues Admin-Konto anlegen & Netzwerk wiederherstellen
+>[!NOTE]
+>Falls nach dem Neustart unter dem alten Konto vmadmin der Bildschirm schwarz bleibt, weil das alte Benutzerprofil durch Sysprep beschädigt wurde.
+>1. Mit Strg + Shift + Esc den Task-Manager öffnen.
+>2. Auf Neuen Task ausführen klicken, `explorer.exe` eingeben und ausführen.
+>
+>### Überprüfen ob der Benutzer eine neue SID hat
+>```cmd
+>whoami /user
+>```
+>
+>### IP-Adresse für Internetverbindung setzen
+>Nun folgende CMD Befehle ausführen um eine neue IP-Adresse zu setzen. 
+>```cmd
+>netsh interface ip set address "Ethernet0" static 192.168.110.11 255.255.255.0
+>```
+>```cmd
+>powershell -Command "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private"
+>```
 
-### Überprüfen ob der Benutzer eine neue SID hat
-```cmd
-whoami /user
-```
-danach abmelden
-```cmd
-logoff
-```
-### Neu anmelden
-und mit einem noch nie angemeldeten Konto Anmelden, wenn Gui bevorzogen.
-
-### IP-Adresse für Internetverbindung setzen
-Nun folgende CMD Befehle ausführen um eine neue IP-Adresse zu setzen. 
-```cmd
-netsh interface ip set address "Ethernet0" static 192.168.110.11 255.255.255.0
-```
-```cmd
-powershell -Command "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private"
-```
-### Neuen Admin-Benutzer erstellen
-```cmd
-net user vmadminneu sml12345 /add
-```
-```cmd
-net localgroup Administratoren vmadminneu /add
-```
-### Aus dem Konto abmelden und im neuen Admin-Konto anmelden
-```cmd
-logoff
-```
+>[!NOTE]
+>Falls die normale Desktop-Ansicht (GUI) immer noch nicht funktioniert: 
+>1. Mit Strg + Shift + Esc den Task-Manager öffnen.
+>2. Auf Neuen Task ausführen klicken, `cmd` eingeben und ausführen und ohne GUI fortfahren und zweites Konto erstellen.
+>
+>### Überprüfen ob der Benutzer eine neue SID hat
+>```cmd
+>whoami /user
+>```
+>danach abmelden
+>```cmd
+>logoff
+>```
+>
+>### Neu anmelden
+>und mit einem noch nie angemeldeten Konto Anmelden, wenn Gui bevorzogen.
+>
+>### IP-Adresse für Internetverbindung setzen
+>Nun folgende CMD Befehle ausführen um eine neue IP-Adresse zu setzen. 
+>```cmd
+>netsh interface ip set address "Ethernet0" static 192.168.110.11 255.255.255.0
+>```
+>```cmd
+>powershell -Command "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private"
+>```
+>
+>### Neuen Admin-Benutzer erstellen
+>```cmd
+>net user vmadminneu sml12345 /add
+>```
+>```cmd
+>net localgroup Administratoren vmadminneu /add
+>```
