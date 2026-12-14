@@ -2,6 +2,10 @@
 
 ## Voraussetzung
 - Ein noch nie benutztes Konto
+- Alte SID notieren (damit eine Veränderung sichergestellt werden kann) mit dem untenliegenden Befehl:
+```cmd
+whoami /user
+```
 
 # Schritt 1:
 Sysprep-Blocker (spopk.dll & AppxSysprep.dll) entfernen und neue SID generieren
