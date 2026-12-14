@@ -54,6 +54,8 @@ Neues Admin-Konto anlegen & Netzwerk wiederherstellen
 >powershell -Command "Get-NetConnectionProfile | Set-NetConnectionProfile -NetworkCategory Private"
 >```
 
+---
+
 >[!NOTE]
 >Falls die normale Desktop-Ansicht (GUI) immer noch nicht funktioniert: 
 >1. Mit Strg + Shift + Esc den Task-Manager öffnen.
