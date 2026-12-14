@@ -43,6 +43,7 @@ Neues Admin-Konto anlegen & Netzwerk wiederherstellen
 >[!IMPORTANT]
 >In den Folgenden Befehlen ist eventuell `Ethernet0` zu ersetzen mit den tatsächlichen Netzwerkinterface-Name
 
+## Fall 1
 > [!NOTE]
 > Falls nach dem Neustart unter dem alten Konto vmadmin der Bildschirm schwarz bleibt, weil das alte Benutzerprofil durch Sysprep beschädigt wurde.
 > 1. Mit Strg + Shift + Esc den Task-Manager öffnen.
@@ -71,6 +72,7 @@ Neues Admin-Konto anlegen & Netzwerk wiederherstellen
 
 ---
 
+## Fall 2
 > [!NOTE]
 > Falls die normale Desktop-Ansicht (GUI) immer noch nicht funktioniert:
 > 1. Mit Strg + Shift + Esc den Task-Manager öffnen.
